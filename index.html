@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>绘理｜个人作品集 · 线稿与代码</title>
-<meta name="description" content="绘理的个人主页：手绘线稿作品、在读的书、正在练的技能。">
+<title>夏心源｜个人作品集 · 线稿与代码</title>
+<meta name="description" content="夏心源的个人主页：手绘线稿、书单、片单和正在学的东西。">
 <meta name="theme-color" content="#1F2B3A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2B3A'/%3E%3Cpath d='M32 10l7 22-7 22-7-22z' fill='%23D8BE8C'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');</script>
@@ -232,7 +232,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     border-radius:99px;transform:rotate(-.5deg);
     background:linear-gradient(90deg,rgba(176,141,87,.2),rgba(176,141,87,.72),rgba(176,141,87,.2));
 }
-.hero-lead{color:var(--ink-2);font-size:.96rem;line-height:1.95;max-width:37em;text-wrap:pretty}
+.hero-lead{color:var(--ink-2);font-size:.96rem;line-height:1.95;max-width:37em;text-wrap:balance}
 .hero-lead b{font-weight:700;color:var(--ink)}
 .hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.7rem}
 .hero-uid{
@@ -270,6 +270,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .dot.gold{background:var(--gold)}
 .dot.blue{background:var(--blue)}
 .dot.ink{background:var(--ink)}
+.dot.sage{background:#8FB59A}
 .now-list b{display:block;font-size:.72rem;font-weight:600;letter-spacing:.06em;color:var(--gold-deep);margin-bottom:.05rem}
 .now-list p{font-size:.8rem;color:var(--ink-2);line-height:1.6}
 
@@ -299,7 +300,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 /* =========================================================
    6. 作品展示区
    ========================================================= */
-.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.works-toolbar{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem;
+}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem}
+.random-btn{flex:0 0 auto;height:40px;padding:0 1.1rem;font-size:.78rem}
 .chip{
     display:inline-flex;align-items:center;gap:.35rem;
     border:1px solid rgba(31,43,58,.14);background:rgba(255,255,255,.5);
@@ -438,11 +444,29 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     background:rgba(207,226,234,.22);border-left:2px solid var(--gold);
     border-radius:0 8px 8px 0;font-size:.79rem;color:var(--ink-2);line-height:1.85;text-wrap:pretty;
 }
+.quote-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.3rem}
 .book-quote b{
     display:block;font-family:var(--serif);font-size:.68rem;font-weight:600;
-    letter-spacing:.14em;color:var(--gold-deep);margin-bottom:.25rem;
+    letter-spacing:.14em;color:var(--gold-deep);margin-bottom:0;
 }
-.book-quote cite{display:block;margin-top:.25rem;font-style:normal;font-size:.66rem;color:var(--muted);text-align:right}
+.quote-next{
+    flex:0 0 auto;border:1px solid rgba(176,141,87,.32);background:rgba(255,255,255,.5);
+    color:var(--gold-deep);font-family:inherit;font-size:.62rem;letter-spacing:.04em;
+    padding:.2rem .55rem;border-radius:999px;cursor:pointer;transition:background .25s,border-color .25s;
+}
+.quote-next:hover{background:#fff;border-color:rgba(176,141,87,.65)}
+.quote-text{display:block;transition:opacity .2s,transform .2s;text-wrap:pretty}
+.quote-text.is-swapping{opacity:0;transform:translateY(4px)}
+.book-quote cite{display:block;margin-top:.25rem;font-style:normal;font-size:.66rem;color:var(--muted);text-align:right;transition:opacity .2s}
+.book-quote cite.is-swapping{opacity:0}
+.quote-band{
+    margin-top:1.4rem;padding:1.2rem 1.6rem;
+    background:rgba(207,226,234,.22);
+    border-left:2px solid var(--gold);border-radius:0 10px 10px 0;
+}
+.quote-band .quote-head{margin-bottom:.45rem}
+.quote-band .quote-text{font-family:var(--serif);font-size:1rem;line-height:1.9;color:var(--ink);max-width:54em}
+.quote-band cite{margin-top:.35rem;font-size:.7rem}
 
 .skill-groups{display:grid;gap:1.15rem}
 .skill-group-head{
@@ -455,6 +479,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .skill-row + .skill-row{margin-top:.6rem}
 .skill-top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;font-size:.79rem;color:var(--ink-2)}
 .skill-val{font-size:.66rem;color:var(--gold-deep);font-variant-numeric:tabular-nums;letter-spacing:.05em}
+.skill-status{
+    flex:0 0 auto;font-size:.62rem;letter-spacing:.08em;color:var(--gold-deep);
+    background:var(--gold-soft);border:1px solid rgba(176,141,87,.28);
+    padding:.08rem .46rem;border-radius:999px;white-space:nowrap;
+}
 .bar{height:4px;border-radius:99px;background:rgba(31,43,58,.08);overflow:hidden;margin-top:.35rem}
 .bar-fill{
     display:block;height:100%;width:0;border-radius:99px;
@@ -463,6 +492,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     transition-delay:var(--delay,0s);
 }
 .skills.is-live .bar-fill{width:var(--level)}
+.bar-fill.is-learning{
+    width:100% !important;
+    background:repeating-linear-gradient(135deg,rgba(176,141,87,.5) 0 4px,rgba(216,190,140,.16) 4px 9px);
+}
 .tool-box{margin-top:auto;padding-top:1.2rem}
 .tool-box h5{font-size:.6rem;font-weight:600;letter-spacing:.2em;color:var(--muted);margin-bottom:.55rem}
 .tool-chips{display:flex;flex-wrap:wrap;gap:.4rem}
@@ -472,7 +505,64 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 }
 
 /* =========================================================
-   8. 生活碎片
+   8. 片单
+   ========================================================= */
+.anime{padding-top:4rem}
+.anime-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.anime-card{
+    display:flex;flex-direction:column;padding:0;border:0;background:none;
+    color:inherit;font-family:inherit;text-align:left;cursor:pointer;
+    animation:rise .7s cubic-bezier(.22,1,.36,1) both;
+    animation-delay:var(--d,0ms);
+}
+.anime-mat{
+    position:relative;display:block;padding:10px;overflow:hidden;
+    background:#fff;border:1px solid rgba(176,141,87,.32);border-radius:8px;
+    box-shadow:0 18px 40px -30px rgba(31,43,58,.6);
+    transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s,border-color .5s;
+}
+.anime-mat img{
+    width:100%;aspect-ratio:3/4;object-fit:contain;background:#fff;
+    transition:transform .7s cubic-bezier(.22,1,.36,1);
+}
+.anime-card:hover .anime-mat{
+    transform:translateY(-5px);border-color:rgba(176,141,87,.68);
+    box-shadow:0 30px 55px -30px rgba(31,43,58,.6);
+}
+.anime-card:hover .anime-mat img{transform:scale(1.025)}
+.anime-view{
+    position:absolute;right:18px;bottom:18px;
+    display:inline-flex;align-items:center;gap:.35rem;
+    background:rgba(31,43,58,.88);color:var(--paper);
+    font-size:.7rem;padding:.36rem .72rem;border-radius:999px;
+    opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;
+}
+.anime-view i{font-style:normal;color:var(--gold-2)}
+.anime-card:hover .anime-view,.anime-card:focus-visible .anime-view{opacity:1;transform:none}
+.anime-meta{display:block;padding:1rem .2rem 0}
+.anime-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.anime-status{
+    font-size:.62rem;letter-spacing:.06em;color:#3D6B86;
+    background:rgba(127,169,196,.18);border:1px solid rgba(127,169,196,.34);
+    padding:.1rem .5rem;border-radius:999px;
+}
+.anime-score{font-family:var(--serif);font-size:1.05rem;color:var(--gold-deep);line-height:1}
+.anime-score small{font-family:var(--sans);font-size:.56rem;letter-spacing:.05em;color:var(--muted);margin-left:.15rem}
+.anime-title{
+    display:block;font-family:var(--serif);font-size:1.04rem;font-weight:600;
+    line-height:1.5;margin:.4rem 0 .35rem;min-height:3em;transition:color .3s;
+}
+.anime-card:hover .anime-title{color:var(--gold-deep)}
+.anime-kind{display:block;font-size:.57rem;letter-spacing:.16em;color:var(--gold);margin-bottom:.15rem}
+.anime-quote{
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:.78rem;color:var(--ink-2);line-height:1.8;min-height:5.4em;text-wrap:pretty;
+}
+.anime-foot{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}
+.anime-foot .tag{font-size:.64rem;padding:.12rem .5rem}
+
+/* =========================================================
+   9. 生活碎片
    ========================================================= */
 .life{padding-top:4rem}
 .life-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.3rem}
@@ -690,6 +780,66 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .js [data-reveal].in{opacity:1;transform:none}
 
 /* =========================================================
+   12.5 小猫拉链 / 宠物卡 / 头像彩蛋
+   ========================================================= */
+.avatar-btn.is-shaking{animation:avatarShake .6s cubic-bezier(.36,.07,.19,.97)}
+@keyframes avatarShake{
+    10%,90%{transform:translateX(-2px) rotate(-1deg)}
+    20%,80%{transform:translateX(4px) rotate(1deg)}
+    30%,50%,70%{transform:translateX(-6px) rotate(-1.5deg)}
+    40%,60%{transform:translateX(6px) rotate(1.5deg)}
+}
+.cat-zipper{
+    position:fixed;right:14px;top:44%;z-index:55;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    pointer-events:none;
+}
+.zip-track{
+    width:2px;height:78px;opacity:0;
+    background:repeating-linear-gradient(180deg,rgba(176,141,87,.55) 0 5px,transparent 5px 10px);
+    transition:opacity .3s;
+}
+.cat-zipper:hover .zip-track{opacity:.75}
+.cat-tab{
+    pointer-events:auto;position:relative;
+    display:grid;place-items:center;width:54px;height:54px;border-radius:50%;
+    border:1px solid rgba(176,141,87,.5);background:rgba(253,251,246,.95);
+    box-shadow:0 12px 24px -16px rgba(31,43,58,.75);
+    cursor:pointer;touch-action:manipulation;
+    transition:transform .3s,background .3s,border-color .3s;
+}
+.cat-tab:hover{transform:translateY(3px) rotate(-2deg);background:#fff;border-color:rgba(176,141,87,.8)}
+.cat-tab svg{width:36px;height:36px;display:block}
+.cat-hint{
+    position:absolute;right:64px;top:20px;
+    background:var(--ink);color:var(--paper);font-size:.62rem;letter-spacing:.04em;
+    padding:.28rem .55rem;border-radius:999px;white-space:nowrap;
+    opacity:0;transform:translateX(4px);transition:opacity .25s,transform .25s;
+    pointer-events:none;
+}
+.cat-zipper:hover .cat-hint{opacity:1;transform:none}
+.pet-modal{justify-content:center;align-items:center;padding:1.25rem}
+.pet-card{
+    position:relative;width:min(360px,100%);max-height:calc(100vh - 2.5rem);overflow-y:auto;
+    padding:10px 10px 1.4rem;border-radius:18px;
+    background:linear-gradient(180deg,#FFFDF8,#F6F0E4);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 40px 90px -30px rgba(0,0,0,.55);
+    opacity:0;transform:translateY(14px) scale(.98);
+    transition:opacity .3s,transform .35s cubic-bezier(.22,1,.36,1);
+}
+.pet-modal.is-open .pet-card{opacity:1;transform:none}
+.pet-photo img{
+    width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 34%;
+    border-radius:10px;
+}
+.pet-close{position:absolute;top:.65rem;right:.65rem;z-index:3}
+.pet-card .eyebrow{justify-content:center;margin-top:1rem}
+.pet-card h2{font-family:var(--serif);font-size:1.55rem;font-weight:600;text-align:center;margin:.35rem 0 .1rem}
+.pet-line{font-size:.8rem;color:var(--ink-2);text-align:center;line-height:1.8;padding:0 .8rem}
+.pet-note{font-size:.58rem;letter-spacing:.12em;color:var(--muted);text-align:center;margin-top:1rem}
+
+/* =========================================================
    13. 响应式
    ========================================================= */
 @media (max-width:1080px){
@@ -700,6 +850,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 }
 @media (max-width:980px){
     .works-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .anime-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .contact-card{grid-template-columns:1fr;gap:1.6rem}
     .contact-list{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:1.2rem}
 }
@@ -707,6 +858,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     .nav-links{display:none}
     .nav-cta{margin-left:auto}
     .section-count{display:none}
+}
+@media (min-width:761px) and (max-width:1359px){
+    .cat-zipper{display:none}
 }
 @media (max-width:760px){
     html{scroll-padding-top:84px}
@@ -724,7 +878,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     .avatar-btn{width:172px}
     .hero-side{grid-template-columns:1fr}
     .works-grid{grid-template-columns:1fr;gap:1.9rem}
+    .anime-grid{
+        display:flex;gap:1rem;overflow-x:auto;padding-bottom:.6rem;
+        scroll-snap-type:x mandatory;scrollbar-width:thin;
+    }
+    .anime-card{flex:0 0 78%;scroll-snap-align:start}
+    .anime-quote{min-height:0}
     .life-card{flex-basis:76vw}
+    .cat-zipper{right:auto;left:10px;top:auto;bottom:80px}
+    .zip-track,.cat-hint{display:none}
+    .cat-tab{width:46px;height:46px}
+    .cat-tab svg{width:31px;height:31px}
     .contact-card{padding:1.5rem}
     .info-grid{grid-template-columns:1fr}
     .modal{justify-content:stretch}
@@ -755,8 +919,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     .panel-head h3{font-size:1.15rem}
     .contact-card h2{font-size:1.35rem}
     .life-head p{display:none}
+    .works-toolbar{gap:.7rem}
+    .random-btn{width:100%}
     .footer-meta{font-size:.6rem}
     .to-top{right:.8rem;bottom:.8rem}
+    .cat-zipper{left:.8rem;bottom:.8rem}
     .lb-stage{padding:2.7rem 1rem 1rem}
     .lb-arrow{width:34px;height:34px;font-size:1.1rem}
     .lb-arrow.prev{left:.35rem}
@@ -780,9 +947,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <header class="site-nav">
     <div class="nav-inner">
         <a class="brand" href="#home" aria-label="回到首页">
-            <span class="brand-mark" aria-hidden="true">绘</span>
+            <span class="brand-mark" aria-hidden="true">夏</span>
             <span class="brand-text">
-                <b data-bind="name">绘理</b>
+                <b data-bind="name">夏心源</b>
                 <small>PORTFOLIO / 2026</small>
             </span>
         </a>
@@ -806,20 +973,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
         <div class="hero-main panel" data-reveal>
             <div class="avatar-wrap">
                 <button class="avatar-btn" id="avatarBtn" type="button" aria-haspopup="dialog" aria-label="打开个人信息档案" title="点击查看个人信息档案">
-                    <img src="images/avatar.webp" alt="绘理的头像：戴蓝色耳机的红发少女" width="188" height="210">
+                    <img src="images/avatar.webp" alt="夏心源的头像：戴蓝色耳机的红发少女" width="188" height="210">
                     <span class="avatar-hint"><i class="pulse" aria-hidden="true"></i>点击头像 · 查看档案</span>
                 </button>
             </div>
             <div class="hero-copy">
                 <p class="eyebrow">PERSONAL PORTFOLIO · 2026</p>
                 <h1>把喜欢的东西，<br><em>画</em>下来。</h1>
-                <p class="hero-lead">我是 <b data-bind="name">绘理</b>，一个把课余时间交给铅笔和键盘的人。喜欢用线条记录少女，也想用代码把它们装进页面。</p>
+                <p class="hero-lead">我是 <b data-bind="name">夏心源</b>，计算机科学与技术专业的大一新生。平时学高数和 C / Python，课余用铅笔记录喜欢的角色，也在慢慢把英语学扎实。</p>
                 <div class="tag-row" id="heroTags"></div>
                 <div class="hero-actions">
                     <button class="btn btn-primary" id="openProfileBtn" type="button" aria-haspopup="dialog">查看个人档案 <span aria-hidden="true">✦</span></button>
                     <a class="btn btn-ghost" href="#works">浏览作品 <span aria-hidden="true">↓</span></a>
                 </div>
-                <p class="hero-uid" data-bind="uid">UID 20240101 · 杭州</p>
+                <p class="hero-uid" data-bind="uid">UID 2026116040110</p>
             </div>
         </div>
 
@@ -842,9 +1009,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
             <div class="panel mini-card" data-reveal>
                 <p class="eyebrow">AT THE MOMENT</p>
                 <ul class="now-list">
-                    <li><span class="dot gold" aria-hidden="true"></span><div><b>正在画</b><p>鬼族武士的甲片与刀穗细节</p></div></li>
-                    <li><span class="dot blue" aria-hidden="true"></span><div><b>正在读</b><p>《伯里曼人体结构》40%</p></div></li>
-                    <li><span class="dot ink" aria-hidden="true"></span><div><b>正在听</b><p>結束バンド · 青春コンプレックス</p></div></li>
+                    <li><span class="dot gold" aria-hidden="true"></span><div><b>正在学</b><p>高数极限 · C 指针 · Python 列表</p></div></li>
+                    <li><span class="dot blue" aria-hidden="true"></span><div><b>正在画</b><p>鬼族武士的甲片与刀穗细节</p></div></li>
+                    <li><span class="dot ink" aria-hidden="true"></span><div><b>最近读完</b><p>《活着》 · 余华</p></div></li>
+                    <li><span class="dot sage" aria-hidden="true"></span><div><b>正在听</b><p>結束バンド · 青春コンプレックス</p></div></li>
                 </ul>
             </div>
         </aside>
@@ -860,7 +1028,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
             </div>
             <p class="section-count"><b id="worksCount">03</b><span>WORKS<br>2025 — 2026</span></p>
         </div>
-        <div class="filters" id="worksFilters" role="group" aria-label="按类别筛选作品" data-reveal></div>
+        <div class="works-toolbar" data-reveal>
+            <div class="filters" id="worksFilters" role="group" aria-label="按类别筛选作品"></div>
+            <button class="btn btn-ghost random-btn" id="randomWork" type="button">随机看一张 <span aria-hidden="true">↗</span></button>
+        </div>
         <div class="works-grid" id="worksGrid" aria-live="polite"></div>
     </section>
 
@@ -870,9 +1041,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
             <div>
                 <p class="eyebrow">HOBBIES &amp; GROWTH</p>
                 <h2 id="hobbiesTitle">爱好与日常</h2>
-                <p class="section-desc">书架上是在读的书，进度条里是正在练的技能。它们比作品更像我一点。</p>
+                <p class="section-desc">书架上是我读过的书，进度条里是正在练的技能。它们比作品更像我一点。</p>
             </div>
-            <p class="section-count"><b data-skill-count>12</b><span>SKILLS<br><span data-book-count>5</span> BOOKS</span></p>
+            <p class="section-count"><b data-skill-count>12</b><span>SKILLS<br><span data-book-count>6</span> BOOKS</span></p>
         </div>
 
         <div class="hobbies-grid">
@@ -881,16 +1052,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
                 <div class="panel-head">
                     <div>
                         <p class="eyebrow">BOOKSHELF</p>
-                        <h3>书架 · 我在读的书</h3>
+                        <h3>书架 · 我的书单</h3>
                     </div>
-                    <span class="count-pill"><b id="bookCount">05</b> 本</span>
+                    <span class="count-pill"><b id="bookCount">06</b> 本</span>
                 </div>
                 <ol class="book-list" id="bookList"></ol>
-                <blockquote class="book-quote">
-                    <b>本月书摘</b>
-                    “先学会看，再学会画。眼睛比手更需要练习。”
-                    <cite>— 《素描的诀窍》</cite>
-                </blockquote>
             </div>
 
             <!-- 技能 -->
@@ -909,6 +1075,28 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
                 </div>
             </div>
         </div>
+
+        <blockquote class="book-quote quote-band" data-reveal aria-live="polite">
+            <div class="quote-head">
+                <b>本月书摘</b>
+                <button class="quote-next" id="nextQuote" type="button">换一句 ↻</button>
+            </div>
+            <p class="quote-text" id="quoteText">“先学会看，再学会画。眼睛比手更需要练习。”</p>
+            <cite id="quoteFrom">— 《素描的诀窍》</cite>
+        </blockquote>
+    </section>
+
+    <!-- ================= 片单 ================= -->
+    <section class="anime container" id="anime" aria-labelledby="animeTitle">
+        <div class="section-head" data-reveal>
+            <div>
+                <p class="eyebrow">SCREEN TIME</p>
+                <h2 id="animeTitle">片单 · 我在看</h2>
+                <p class="section-desc">三部会反复想起的作品。台词比评分更像我记住它们的方式。</p>
+            </div>
+            <p class="section-count"><b id="animeCount">03</b><span>ANIME<br>2015 — 2019</span></p>
+        </div>
+        <div class="anime-grid" id="animeGrid" aria-live="polite"></div>
     </section>
 
     <!-- ================= 生活碎片 ================= -->
@@ -933,15 +1121,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
                 <h2>想聊画画，<br>或者一起写点东西？</h2>
                 <p class="lead">欢迎来信。我通常在晚上回消息，白天可能在画画，或者和 CSS 搏斗。</p>
                 <div class="contact-actions">
-                    <a class="btn btn-primary" id="footerMail" href="mailto:hello@example.com">写邮件给我 <span aria-hidden="true">↗</span></a>
+                    <a class="btn btn-primary" id="footerMail" href="mailto:3167001564@qq.com">写邮件给我 <span aria-hidden="true">↗</span></a>
                     <button class="btn btn-ghost" type="button" id="copyEmailBtn">复制邮箱</button>
                 </div>
             </div>
             <ul class="contact-list" id="contactList"></ul>
         </div>
         <div class="footer-meta">
-            <span>© <span data-year>2026</span> <span data-bind="name">绘理</span> · 期末作品</span>
-            <span>HTML / CSS / JS 手写 · 图片来自我的画本</span>
+            <span>© <span data-year>2026</span> <span data-bind="name">夏心源</span> · 期末作品</span>
+            <span>HTML / CSS / JS 手写 · 手绘为本人作品，海报来自网络</span>
         </div>
     </div>
 </footer>
@@ -955,12 +1143,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
         <button class="icon-btn modal-close" id="modalClose" type="button" data-close="profile" aria-label="关闭个人档案">✕</button>
         <div class="profile-hero">
             <div class="profile-avatar">
-                <img src="images/avatar.webp" alt="绘理的头像">
+                <img src="images/avatar.webp" alt="夏心源的头像">
             </div>
             <p class="eyebrow">CHARACTER FILE · 001</p>
-            <h2 id="profileName" data-bind="name">绘理</h2>
-            <p class="profile-role" data-bind="role">2024 级 · 数字媒体技术</p>
-            <p class="profile-line" data-bind="oneLine">白天写页面，晚上画画。</p>
+            <h2 id="profileName" data-bind="name">夏心源</h2>
+            <p class="profile-role" data-bind="role">2026 级 · 计算机科学与技术</p>
+            <p class="profile-line" data-bind="oneLine">白天写代码，晚上画画。</p>
             <div class="tag-row" id="profileTags"></div>
         </div>
         <div class="profile-body">
@@ -974,6 +1162,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
             <section class="p-section">
                 <h3>关于我</h3>
                 <p class="p-text" data-bind="intro"></p>
+            </section>
+
+            <section class="p-section">
+                <h3>绘画档案</h3>
+                <dl class="info-grid" id="profileArt"></dl>
             </section>
 
             <section class="p-section">
@@ -1018,6 +1211,41 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- ================= 小猫拉链 ================= -->
+<div class="cat-zipper" aria-hidden="false">
+    <span class="zip-track" aria-hidden="true"></span>
+    <button class="cat-tab" id="catZip" type="button" aria-haspopup="dialog" aria-label="双击查看我的宠物（键盘按 Enter）" title="双击拉开 · 看看我的猫">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M14 28 L10 8 L26 18 Q32 15 38 18 L54 8 L50 28 Q54 32 54 38 Q54 54 32 54 Q10 54 10 38 Q10 32 14 28 Z"
+                  fill="#E8A45C" stroke="#7A4E2A" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M20 18 L18 10 L26 16 Z" fill="#F6C28B"/>
+            <path d="M44 18 L46 10 L38 16 Z" fill="#F6C28B"/>
+            <circle cx="24" cy="34" r="2.2" fill="#4A2F1D"/>
+            <circle cx="40" cy="34" r="2.2" fill="#4A2F1D"/>
+            <path d="M29 40 Q32 43 35 40" fill="none" stroke="#4A2F1D" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 38 H4 M14 42 H5 M50 38 H60 M50 42 H59" stroke="#7A4E2A" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M32 54 V58" stroke="#B08D57" stroke-width="2"/>
+            <circle cx="32" cy="60" r="3.2" fill="none" stroke="#B08D57" stroke-width="2"/>
+        </svg>
+    </button>
+    <span class="cat-hint">双击拉开</span>
+</div>
+
+<!-- ================= 宠物卡 ================= -->
+<div class="modal pet-modal" id="petModal" role="dialog" aria-modal="true" aria-labelledby="petName" hidden>
+    <div class="modal-backdrop" data-close="pet"></div>
+    <div class="pet-card" role="document">
+        <button class="icon-btn pet-close" id="petClose" type="button" data-close="pet" aria-label="关闭宠物卡">✕</button>
+        <div class="pet-photo">
+            <img id="petImg" src="images/pet/cat.webp" alt="夏心源养的橘猫">
+        </div>
+        <p class="eyebrow">MY PET · 001</p>
+        <h2 id="petName">小橘</h2>
+        <p class="pet-line" id="petLine">家里最会躺平的橘猫，喜欢霸占椅子。</p>
+        <p class="pet-note">双击拉链打开 · ESC 关闭</p>
+    </div>
+</div>
+
 <script>
 (function () {
     "use strict";
@@ -1030,31 +1258,35 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     /* =========================================================
        ★ 可编辑内容：改这里就能换成你自己的信息
        ========================================================= */
-    var EMAIL = "hello@example.com"; // ← 改成你的邮箱
+    var EMAIL = "3167001564@qq.com"; // 如需修改，改这里
 
     var PROFILE = {
-        name: "绘理",                    // ← 改成你的名字 / 昵称
-        studentId: "20240101",           // ← 改成你的学号
-        major: "数字媒体技术",
-        grade: "2024 级",
-        city: "杭州",
-        mbti: "INFP",
+        name: "夏心源",
+        studentId: "2026116040110",
+        major: "计算机科学与技术",
+        grade: "2026 级",
         email: EMAIL,
-        oneLine: "白天写页面，晚上画画。相信“完成比完美更重要”。",
-        intro: "我是绘理，一个把课余时间交给铅笔和键盘的人。喜欢用线条记录少女的瞬间，也想用代码把这些瞬间装进一个可以打开的页面。最近在练人体结构和布料褶皱，偶尔写一点前端。",
-        tags: ["手绘线稿", "二次元", "独立音乐", "猫", "前端开发", "咖啡"],
+        oneLine: "白天写代码，晚上画画。相信“完成比完美更重要”。",
+        intro: "我是夏心源，计算机科学与技术专业的大一新生。画画是从 2022 年高一延续到现在的课外爱好，不是专业。平时学高数、C 和 Python，也在把英语学扎实；想慢慢把人体动态和布料褶皱画稳。",
+        tags: ["手绘线稿", "二次元", "英语", "C / Python", "独立音乐", "猫"],
         timeline: [
-            { year: "2023", text: "第一次拿起数位板，画出了第一张完整的女孩立绘。" },
-            { year: "2024", text: "开始系统练习人体结构，每天一张速写，坚持了 100 天。" },
-            { year: "2025", text: "用 HTML / CSS 做出第一版个人主页，放在校园服务器上。" },
-            { year: "2026", text: "重新设计作品集：把画室里的练习，也当作值得被展示的作品。" }
+            { year: "2022", text: "高一第一次接触绘画，从此把它当成课余爱好。" },
+            { year: "2026.09", text: "进入大学，开始学高数、C 语言和 Python。" },
+            { year: "2026.11", text: "用 HTML / CSS / JS 做出这个个人主页。" },
+            { year: "现在", text: "继续练画、学英语，慢慢把喜欢的东西做出来。" }
         ],
         links: [
             { label: "邮箱", en: "EMAIL", value: EMAIL, href: "mailto:" + EMAIL, icon: "✉" },
-            { label: "GitHub", en: "GITHUB", value: "github.com/huili", href: "https://github.com/", icon: "◇" },
-            { label: "B 站", en: "BILIBILI", value: "space.bilibili.com", href: "https://www.bilibili.com/", icon: "▶" }
+            { label: "GitHub", en: "GITHUB", value: "github.com/xia470", href: "https://github.com/xia470", icon: "◇" }
         ]
     };
+
+    var DRAWING = [
+        ["起点", "2022 年 · 高一"],
+        ["常画", "少女 / 和风 / 服装"],
+        ["工具", "HB·2B 铅笔、针管笔、CLIP STUDIO"],
+        ["现在", "课外练习，把人体动态画稳"]
+    ];
 
     var WORKS = [
         {
@@ -1095,21 +1327,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     var BOOKS = [
         {
             title: "孤独摇滚！", cover: "孤独摇滚", author: "はまじあき", genre: "漫画",
-            status: "在读", progress: 65,
-            note: "社恐主音吉他手的故事，每次翻开都像被轻轻拍了拍肩膀。",
+            status: "读完", rating: 5,
+            note: "社恐也能站上舞台，这一点一直很鼓励我。",
             c1: "#6B5A79", c2: "#98839F"
         },
         {
             title: "素描的诀窍", cover: "素描诀窍", author: "伯特·多德森", genre: "绘画教程",
             status: "读完", rating: 5,
-            note: "把“看”拆成可以练习的步骤，是我的第一本结构启蒙。",
+            note: "我的第一本结构启蒙，教会我先看再画。",
             c1: "#52716B", c2: "#7C9B8E"
-        },
-        {
-            title: "伯里曼人体结构绘画教学", cover: "伯里曼", author: "乔治·伯里曼", genre: "人体结构",
-            status: "在读", progress: 40,
-            note: "很难啃，但每次临摹一页，都会对身体多懂一点。",
-            c1: "#44546E", c2: "#7186A0"
         },
         {
             title: "你的名字。", cover: "你的名字", author: "新海诚", genre: "小说",
@@ -1118,44 +1344,96 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
             c1: "#9C6B6B", c2: "#BC8C86"
         },
         {
-            title: "配色设计原理", cover: "配色原理", author: "奥博斯科编辑部", genre: "色彩设计",
-            status: "想读",
-            note: "下一本想读的书，目标是解决上色总是发灰的问题。",
-            c1: "#A07E4F", c2: "#C3A473"
+            title: "三体", cover: "三体", author: "刘慈欣", genre: "科幻",
+            status: "读完", rating: 5,
+            note: "第一次觉得宇宙可以这么冷、这么大。",
+            c1: "#3F5266", c2: "#6F879E"
+        },
+        {
+            title: "活着", cover: "活着", author: "余华", genre: "小说",
+            status: "读完", rating: 5,
+            note: "看完很久没说话，但第二天还是想好好活着。",
+            c1: "#8A5A3B", c2: "#B0825F"
+        },
+        {
+            title: "罪与罚", cover: "罪与罚", author: "陀思妥耶夫斯基", genre: "小说",
+            status: "读完", rating: 5,
+            note: "跟着他在狭小房间里煎熬，很重，但值得。",
+            c1: "#5A4A6A", c2: "#85739A"
         }
     ];
 
     var SKILL_GROUPS = [
         {
-            name: "绘画", en: "DRAWING", note: "从线条开始",
+            name: "绘画", en: "DRAWING", note: "课外自学 · 偶尔练习",
             items: [
-                { name: "线条与排线", level: 85 },
-                { name: "人体动态", level: 70 },
-                { name: "服装与褶皱", level: 65 },
-                { name: "数位板上色", level: 55 }
+                { name: "线条与排线", level: 70 },
+                { name: "人体动态", level: 55 },
+                { name: "服装与褶皱", level: 50 },
+                { name: "数位板上色", level: 40 }
             ]
         },
         {
-            name: "前端", en: "FRONT-END", note: "把想法放到屏幕上",
+            name: "课程", en: "COURSES", note: "大一 · 全部在学",
             items: [
-                { name: "HTML / CSS", level: 82 },
-                { name: "JavaScript", level: 60 },
-                { name: "响应式布局", level: 72 },
-                { name: "AI 辅助编程", level: 88 }
+                { name: "高等数学", status: "在学" },
+                { name: "C 语言", status: "在学" },
+                { name: "Python", status: "在学" },
+                { name: "大学英语", status: "在学" }
             ]
         },
         {
-            name: "工具与语言", en: "TOOLS", note: "边用边学",
+            name: "前端与工具", en: "FRONT-END", note: "项目里自学",
             items: [
-                { name: "CLIP STUDIO PAINT", level: 72 },
-                { name: "Git / GitHub", level: 55 },
-                { name: "Nginx 部署", level: 45 },
-                { name: "日语（N4 学习中）", level: 50 }
+                { name: "HTML / CSS", level: 72 },
+                { name: "JavaScript", level: 45 },
+                { name: "AI 辅助编程", level: 65 },
+                { name: "Git / GitHub", level: 35 }
             ]
         }
     ];
 
-    var TOOLS = ["HB / 2B 铅笔", "针管笔 0.05", "CLIP STUDIO", "Procreate", "VS Code", "GitHub", "Figma"];
+    var TOOLS = ["HB / 2B 铅笔", "针管笔 0.05", "CLIP STUDIO", "Procreate", "VS Code", "Nginx", "Figma"];
+
+    var QUOTES = [
+        { text: "先学会看，再学会画。眼睛比手更需要练习。", from: "《素描的诀窍》" },
+        { text: "给岁月以文明，而不是给文明以岁月。", from: "《三体》" },
+        { text: "人是为活着本身而活着的，而不是为了活着之外的任何事物所活着。", from: "《活着》" },
+        { text: "只要记住你的名字，不管你在世界的哪个地方，我一定会去见你。", from: "《你的名字。》" }
+    ];
+
+    var ANIME = [
+        {
+            src: "images/anime/anime-01.webp",
+            title: "末日时在做什么？有没有空？可以来拯救吗？",
+            year: "2017", status: "看完", score: "9.5", kind: "台词",
+            tags: ["奇幻", "催泪"],
+            desc: "如果幸福有颜色，那一定是被终末余红染尽的蓝色。",
+            alt: "蓝发少女与巨剑的动画海报"
+        },
+        {
+            src: "images/anime/anime-02.webp",
+            title: "可塑性记忆",
+            year: "2015", status: "看完", score: "9.0", kind: "台词",
+            tags: ["科幻", "催泪"],
+            desc: "时光终有一天会将我们分开，比起以不好的回忆来结束，保留着好的回忆不是更好吗？",
+            alt: "白发动漫少女的动画海报"
+        },
+        {
+            src: "images/anime/anime-03.webp",
+            title: "五等分的新娘",
+            year: "2019", status: "看完", score: "8.5", kind: "短评",
+            tags: ["恋爱", "校园"],
+            desc: "五个人的喜欢都是真的，所以选择才那么难。",
+            alt: "五等分的新娘五姐妹合照"
+        }
+    ];
+
+    var PET = {
+        name: "小橘",
+        line: "家里最会躺平的橘猫，喜欢霸占椅子。",
+        src: "images/pet/cat.webp"
+    };
 
     var LIFE = [
         { src: "images/img1.webp", title: "躺在地上的四人", desc: "周末和朋友们的随手一拍，笑到最后一排全躺下了。" },
@@ -1172,7 +1450,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     function bindProfile() {
         $$('[data-bind="name"]').forEach(function (el) { el.textContent = PROFILE.name; });
         $$('[data-bind="uid"]').forEach(function (el) {
-            el.textContent = "UID " + PROFILE.studentId + " · " + PROFILE.city;
+            el.textContent = "UID " + PROFILE.studentId;
         });
         $$('[data-bind="role"]').forEach(function (el) {
             el.textContent = PROFILE.grade + " · " + PROFILE.major;
@@ -1266,9 +1544,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
             var rows = g.items.map(function (s) {
                 total += 1;
                 var delay = (total * 0.06).toFixed(2) + "s";
+                var value = s.status
+                    ? '<span class="skill-status">' + s.status + "</span>"
+                    : '<span class="skill-val">' + s.level + "%</span>";
+                var bar = s.status
+                    ? '<div class="bar"><span class="bar-fill is-learning"></span></div>'
+                    : '<div class="bar"><span class="bar-fill" style="--level:' + s.level + '%;--delay:' + delay + '"></span></div>';
                 return '<div class="skill-row">' +
-                    '<div class="skill-top"><span>' + s.name + '</span><span class="skill-val">' + s.level + "%</span></div>" +
-                    '<div class="bar"><span class="bar-fill" style="--level:' + s.level + '%;--delay:' + delay + '"></span></div>' +
+                    '<div class="skill-top"><span>' + s.name + "</span>" + value + "</div>" +
+                    bar +
                 "</div>";
             }).join("");
             return '<div class="skill-group">' +
@@ -1292,11 +1576,62 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
         }).join("");
     }
 
+    function renderAnime() {
+        $("#animeGrid").innerHTML = ANIME.map(function (a, i) {
+            var quote = a.kind === "台词" ? "“" + a.desc + "”" : a.desc;
+            var tags = a.tags.map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("");
+            return '<button type="button" class="anime-card" data-anime="' + i + '"' +
+                ' style="--d:' + (i * 80) + 'ms" aria-haspopup="dialog" aria-label="查看动漫：' + a.title + '">' +
+                '<span class="anime-mat">' +
+                    '<img src="' + a.src + '" alt="' + a.alt + '" decoding="sync">' +
+                    '<span class="anime-view">查看 <i aria-hidden="true">↗</i></span>' +
+                "</span>" +
+                '<span class="anime-meta">' +
+                    '<span class="anime-top"><span class="anime-status">' + a.status + "</span>" +
+                    '<span class="anime-score">' + a.score + "<small>/10</small></span></span>" +
+                    '<span class="anime-title">' + a.title + "</span>" +
+                    '<span class="anime-kind">' + a.kind + "</span>" +
+                    '<span class="anime-quote">' + quote + "</span>" +
+                    '<span class="anime-foot">' + tags + "</span>" +
+                "</span>" +
+            "</button>";
+        }).join("");
+        $("#animeCount").textContent = pad2(ANIME.length);
+    }
+
+    var quoteIndex = 0;
+    function setQuote(i) {
+        quoteIndex = (i + QUOTES.length) % QUOTES.length;
+        var q = QUOTES[quoteIndex];
+        $("#quoteText").textContent = "“" + q.text + "”";
+        $("#quoteFrom").textContent = "— " + q.from;
+    }
+
+    function nextQuote() {
+        var text = $("#quoteText");
+        var cite = $("#quoteFrom");
+        if (reduceMotion) { setQuote(quoteIndex + 1); return; }
+        text.classList.add("is-swapping");
+        cite.classList.add("is-swapping");
+        setTimeout(function () {
+            setQuote(quoteIndex + 1);
+            text.classList.remove("is-swapping");
+            cite.classList.remove("is-swapping");
+        }, 190);
+    }
+
+    function renderPet() {
+        $("#petName").textContent = PET.name;
+        $("#petLine").textContent = PET.line;
+        $("#petImg").src = PET.src;
+        $("#petImg").alt = "夏心源养的橘猫 " + PET.name;
+    }
+
     function renderProfile() {
         var totalSkills = SKILL_GROUPS.reduce(function (n, g) { return n + g.items.length; }, 0);
         $("#profileStats").innerHTML = [
             { n: pad2(WORKS.length), l: "手绘作品" },
-            { n: pad2(BOOKS.length), l: "在读书目" },
+            { n: pad2(BOOKS.length), l: "书架藏书" },
             { n: pad2(totalSkills), l: "技能条目" }
         ].map(function (s) {
             return '<div class="stat"><b>' + s.n + "</b><span>" + s.l + "</span></div>";
@@ -1306,13 +1641,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
             ["姓名", PROFILE.name],
             ["学号", PROFILE.studentId],
             ["专业", PROFILE.major],
-            ["年级", PROFILE.grade],
-            ["坐标", PROFILE.city],
-            ["MBTI", PROFILE.mbti],
+            ["年级", PROFILE.grade + "（大一）"],
             ["邮箱", PROFILE.email],
-            ["状态", "在线，但可能正在画画"]
+            ["状态", "大一在读，可能正在画画"]
         ];
         $("#profileInfo").innerHTML = rows.map(function (r) {
+            return '<div class="info-item"><dt>' + r[0] + "</dt><dd>" + r[1] + "</dd></div>";
+        }).join("");
+
+        $("#profileArt").innerHTML = DRAWING.map(function (r) {
             return '<div class="info-item"><dt>' + r[0] + "</dt><dd>" + r[1] + "</dd></div>";
         }).join("");
 
@@ -1345,6 +1682,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     var root = document.documentElement;
     var bodyEl = document.body;
     var profileModal = $("#profileModal");
+    var petModal = $("#petModal");
     var lightbox = $("#lightbox");
     var activeDialog = null;
     var lastFocused = null;
@@ -1352,6 +1690,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     var lbItems = [];
     var lbIndex = 0;
     var lbMode = "works";
+    var avatarTaps = 0;
+    var avatarTimer = null;
+    var avatarBusy = false;
+    var catTaps = 0;
+    var catTimer = null;
+    var lastRandom = -1;
 
     function lockScroll() {
         if (lockCount === 0) {
@@ -1400,7 +1744,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 
     function trapFocus(e) {
         if (!activeDialog) { return; }
-        var scope = activeDialog.querySelector(".modal-panel, .lb-shell") || activeDialog;
+        var scope = activeDialog.querySelector(".modal-panel, .lb-shell, .pet-card") || activeDialog;
         var nodes = $$('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])', scope)
             .filter(function (el) { return el.offsetParent !== null; });
         if (!nodes.length) { e.preventDefault(); return; }
@@ -1436,11 +1780,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
         img.alt = item.alt || item.title;
         $("#lbTitle").textContent = item.title;
         $("#lbDesc").textContent = item.desc || "";
-        $("#lbKicker").textContent = lbMode === "works" ? "SELECTED WORKS" : "LITTLE MOMENTS";
+        $("#lbKicker").textContent = lbMode === "works" ? "SELECTED WORKS" :
+            lbMode === "anime" ? "SCREEN TIME · ANIME" : "LITTLE MOMENTS";
         $("#lbCounter").textContent = pad2(lbIndex + 1) + " / " + pad2(lbItems.length);
 
         var tags = $("#lbTags");
-        if (lbMode === "works" && item.tags) {
+        if ((lbMode === "works" || lbMode === "anime") && item.tags) {
             tags.innerHTML = item.tags.map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("");
             tags.hidden = false;
         } else {
@@ -1452,6 +1797,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
         if (lbMode === "works") {
             meta.innerHTML = "<div><dt>年份</dt><dd>" + item.year + "</dd></div>" +
                 "<div><dt>媒材</dt><dd>" + item.medium + "</dd></div>";
+            meta.hidden = false;
+        } else if (lbMode === "anime") {
+            meta.innerHTML = "<div><dt>年份</dt><dd>" + item.year + "</dd></div>" +
+                "<div><dt>状态</dt><dd>" + item.status + "</dd></div>" +
+                "<div><dt>评分</dt><dd>" + item.score + " / 10</dd></div>";
             meta.hidden = false;
         } else {
             meta.hidden = true;
@@ -1473,6 +1823,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
         if (lbItems.length < 2) { return; }
         lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
         updateLightbox();
+    }
+
+    function openRandomWork() {
+        if (!WORKS.length) { return; }
+        var index;
+        do {
+            index = Math.floor(Math.random() * WORKS.length);
+        } while (WORKS.length > 1 && index === lastRandom);
+        lastRandom = index;
+        openLightbox(WORKS, index, "works");
+    }
+
+    function openPet() {
+        openDialog(petModal, $("#petClose"));
     }
 
     /* =========================================================
@@ -1498,6 +1862,43 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
         } else {
             fail();
         }
+    }
+
+    function handleAvatarClick() {
+        if (avatarBusy) { return; }
+        avatarTaps += 1;
+        clearTimeout(avatarTimer);
+        if (avatarTaps >= 3) {
+            avatarTaps = 0;
+            avatarBusy = true;
+            var btn = $("#avatarBtn");
+            if (!reduceMotion) { btn.classList.add("is-shaking"); }
+            toast("别戳啦，档案这就来 ✦");
+            setTimeout(function () {
+                btn.classList.remove("is-shaking");
+                openDialog(profileModal, $("#modalClose"));
+                avatarBusy = false;
+            }, 620);
+            return;
+        }
+        avatarTimer = setTimeout(function () {
+            avatarTaps = 0;
+            openDialog(profileModal, $("#modalClose"));
+        }, 380);
+    }
+
+    function handleCatClick() {
+        catTaps += 1;
+        clearTimeout(catTimer);
+        if (catTaps >= 2) {
+            catTaps = 0;
+            openPet();
+            return;
+        }
+        catTimer = setTimeout(function () {
+            catTaps = 0;
+            toast("双击拉链，看看我的猫");
+        }, 380);
     }
 
     /* =========================================================
@@ -1526,16 +1927,32 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
             openLightbox(LIFE, Number(card.dataset.life), "life");
         });
 
-        $("#avatarBtn").addEventListener("click", function () {
-            openDialog(profileModal, $("#modalClose"));
+        $("#animeGrid").addEventListener("click", function (e) {
+            var card = e.target.closest("[data-anime]");
+            if (!card) { return; }
+            openLightbox(ANIME, Number(card.dataset.anime), "anime");
         });
+
+        $("#randomWork").addEventListener("click", openRandomWork);
+        $("#nextQuote").addEventListener("click", nextQuote);
+
+        $("#avatarBtn").addEventListener("click", handleAvatarClick);
         $("#openProfileBtn").addEventListener("click", function () {
             openDialog(profileModal, $("#modalClose"));
         });
 
+        $("#catZip").addEventListener("click", handleCatClick);
+        $("#catZip").addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openPet();
+            }
+        });
+
         $$("[data-close]").forEach(function (el) {
             el.addEventListener("click", function () {
-                closeDialog(el.dataset.close === "profile" ? profileModal : lightbox);
+                var which = el.dataset.close;
+                closeDialog(which === "profile" ? profileModal : which === "pet" ? petModal : lightbox);
             });
         });
 
@@ -1651,8 +2068,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     renderBooks();
     renderSkills();
     renderLife();
+    renderAnime();
     renderProfile();
     renderContacts();
+    renderPet();
+    setQuote(0);
     initInteractions();
     initReveal();
     onScroll();
